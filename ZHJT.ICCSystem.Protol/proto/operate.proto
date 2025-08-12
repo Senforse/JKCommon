@@ -1,0 +1,133 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+import "common.proto"; // 返回协议
+import "publish.proto"; // 推送协议
+
+// 调度消息类别
+enum OperateOpt
+{
+	// 报警反馈
+	OperateOptAlarmInfoIn 		= 0;
+	OperateOptAlarmInfoOut		= 1;
+	
+	// 注册注销设备
+	OperateOptPublishRegIn 		= 2;
+	OperateOptPublishRegOut		= 3;	
+		
+	// 读取数据点
+	OperateOptPointReadIn 		= 4;
+	OperateOptPointReadOut		= 5;
+	
+	// 写入数据点
+	OperateOptPointWriteIn 		= 6;
+	OperateOptPointWriteOut		= 7;	
+
+	// 写入设备备注
+	OperateOptDevRemarkIn 		= 8;
+	OperateOptDevRemarkOut		= 9;	
+}
+
+// 报警信息反馈
+// 		输入参数
+message OperateAlarmInfoIn
+{
+	string guid 		= 1;// 唯一ID
+	sint32 deviceId 	= 2;// 设备ID
+	sint32 alarmId 		= 3;// 报警ID	
+	map<string,string> choseParas = 4;// 选择参数
+}
+
+// 		输出参数
+message OperateAlarmInfoOut
+{
+	OutCommon out = 1;// 返回值	
+}
+
+// 注册注销设备
+// 		输入参数
+message OperatePublishRegIn
+{
+	bool 	bReg 	= 1;// 注册注销（true：注册，false：注销）
+	bool 	bCCD 	= 2;// 是否为图像（true：有效）
+	bool 	bRealTime = 3;// 是否为实时数据（true：有效）
+
+	repeated sint32 repItem = 4;// 设备ID
+}
+
+// 		输出参数
+message OperatePublishRegOut
+{
+	OutCommon out = 1;// 返回值	
+}
+	
+// 读取数据点
+// 		输入参数
+message OperatePointReadIn
+{
+	uint32 deviceId  = 1;// 设备ID
+	uint32 id = 2;// 点ID
+}
+
+// 		输出参数
+message OperatePointReadOut
+{
+	OutCommon out = 1;// 返回值
+	CommonData val = 2;// 数据
+}
+
+
+// 写入数据点
+// 		输入参数
+message OperatePointWriteIn
+{
+	uint32 deviceId  = 1;// 设备ID
+	uint32 id = 2;// 点ID
+	CommonData val = 3;// 数据
+}
+
+// 		输出参数
+message OperatePointWriteOut
+{
+	OutCommon out = 1;// 返回值
+}
+	
+
+// 写入设备备注
+// 		输入参数
+message OperateDevRemarkIn
+{
+	uint32 deviceId  = 1;// 设备ID
+	string reMark 	 = 2;// 备注	
+}
+
+// 		输出参数
+message OperateDevRemarkOut
+{
+	OutCommon out = 1;// 返回值
+}
+		
+
+///////////////////////////数据包///////////////////////////
+// 输入参数
+message PkgOperate
+{
+	OperateOpt opt = 1;// 接口类型
+	
+	oneof data
+	{
+		OperateAlarmInfoIn 		alarmInfoIn  	= 11;// 报警反馈    
+		OperateAlarmInfoOut		alarmInfoOut 	= 12; 
+		
+		OperatePublishRegIn 	publishRegIn	= 13;// 注册注销设备
+		OperatePublishRegOut	publishRegOut	= 14;	
+		
+		OperatePointReadIn 		pointReadIn		= 15;// 读取数据点
+		OperatePointReadOut		pointReadOut	= 16;
+	
+		OperatePointWriteIn 	pointWriteIn	= 17;// 写入数据点
+		OperatePointWriteOut	pointWriteOut	= 18;	
+
+		OperateDevRemarkIn 		DevRemarkIn		= 19;// 写入设备备注
+		OperateDevRemarkOut		DevRemarkOut		= 20;		
+	}	
+}

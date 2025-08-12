@@ -1,0 +1,81 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+import "common.proto"; // 返回协议
+
+// 调度消息类别
+enum RunConfOpt
+{
+	RunConfOptSeriesServerQueryIn 	= 0;// 系列与服务器关系查询
+	RunConfOptSeriesServerQueryOut	= 1;
+
+	RunConfOptSeriesInfoQueryIn 	= 2;// 获取系列信息
+	RunConfOptSeriesInfoQueryOut	= 3;	
+}
+
+// 系列与服务器关系查询
+// 服务器信息
+message ServerInfo
+{
+	bytes name = 1;// 名称
+	bytes ip = 2;// 地址
+	repeated sint32 series = 3;// 系列id	
+}
+
+// 		输入
+message RunConfSeriesServerQueryIn
+{
+	repeated sint32 repItem = 1;// 系列id
+}
+
+// 		输出
+message RunConfSeriesServerQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated ServerInfo repItem = 2; // 系列服务器信息
+}
+
+// 系列信息查询
+// 设备信息
+message DeviceInfo
+{
+	bytes  name = 1;// 名称
+	bytes  addr = 2;// 名称
+	sint32 id 	= 3;// 设备ID	
+}
+
+// 系列信息
+message SeriesInfo
+{
+	bytes name 	= 1;// 系列名称
+	sint32 id 	= 2;// 系列ID
+	repeated DeviceInfo repItem = 3;// 设备信息	
+}
+
+// 		输入
+message RunConfSeriesInfoQueryIn
+{
+	repeated sint32 repItem = 1;// 系列id
+}
+
+// 		输出
+message RunConfSeriesInfoQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated SeriesInfo repItem = 2; // 系列模式颜色
+}
+
+///////////////////////////数据包///////////////////////////
+// 数据包
+message PkgRunConf
+{
+	RunConfOpt opt  					= 1;// 接口类型
+	
+	oneof data
+	{
+		RunConfSeriesServerQueryIn 	seriesServerQueryIn = 10;// 系列与服务器关系查询
+		RunConfSeriesServerQueryOut	seriesServerQueryOut= 11;
+
+		RunConfSeriesInfoQueryIn 	seriesInfoQueryIn	= 12;// 获取系列信息
+		RunConfSeriesInfoQueryOut	seriesInfoQueryOut	= 13;
+	}	
+}

@@ -1,0 +1,169 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+import "common.proto"; // 导入常规协议
+
+// 系统操作类型
+enum SysOpt
+{
+	SysOptHeartBeat 		= 0;// 心跳包
+	
+	SysOptUserQueryIn 		= 1;// 查询用户
+	SysOptUserQueryOut 		= 2;	
+	
+	SysOptUserLoginIn  		= 3;// 用户登录
+	SysOptUserLoginOut 		= 4;
+	
+	SysOptUserLogoutIn  	= 5;// 用户退出
+	SysOptUserLogoutOut 	= 6;
+		
+	SysOptUserModifyIn  	= 7;// 用户修改
+	SysOptUserModifyOut 	= 8;
+	
+	SysOptUserRegIn  		= 9;// 用户注册
+	SysOptUserRegOut 		=10;
+	
+	SysOptUserUnRegIn  		=11;// 用户注销
+	SysOptUserUnRegOut 		=12;
+}
+
+// 心跳包
+message SysHeartBeat
+{
+	
+}
+
+
+// 用户角色类型
+enum UserRoleOpt
+{
+	URO_Root 			= 0;// 管理员
+	URO_Operator 		= 1;// 操作员
+}
+
+
+// 系统用户
+message SysUser
+{
+	bytes 		strName = 1;// 姓名
+	UserRoleOpt userRole = 2;// 角色	
+}
+
+// 系统登录用户
+message SysUserLogined
+{
+	bytes 		strName = 1;// 姓名
+	bool 		isLogined = 3;// 是否登录
+	bool 		isRoot = 4; // 是否为管理员
+	bytes strUserGuid = 5; // 用户识别码
+}
+
+
+// 用户查询
+// 		输入参数
+message SysUserQueryIn
+{
+	UserRoleOpt userRole = 1;// 角色 如果为空则，全部查询
+}
+
+// 		输出参数
+message SysUserQueryOut
+{
+	repeated SysUser repUser = 1;// 用户列表
+}
+
+// 用户登录
+// 		输入参数
+message SysUserLoginIn
+{
+	bytes strUserName = 1;// 用户姓名
+	bytes strPassword = 2;// 用户密码
+}
+
+// 		输出参数
+message SysUserLoginOut
+{
+	OutCommon out = 1;// 常规输出
+	bool isRoot = 2; // 是否为管理员
+	bytes strUserGuid	= 3; // 用户识别码
+}
+
+// 用户退出
+// 		输入参数
+message SysUserLogoutIn
+{
+	bytes strUserGuid = 1;// 用户识别码
+}
+
+// 		输出参数
+message SysUserLogoutOut
+{
+	OutCommon out = 1;// 常规输出
+}
+
+// 用户修改
+// 		输入参数
+message SysUserModifyIn
+{
+	bytes strRootGuid = 1;// 管理员识别码 root用户的guid
+	bytes strUserName = 2;// 用户名称
+	bytes strPassword = 3;// 用户密码
+	bytes strNewPassword = 4;// 用户新密码
+}
+
+// 		输出参数
+message SysUserModifyOut
+{
+	OutCommon out = 1;// 常规输出
+}
+
+// 用户注册
+// 		输入参数
+message SysUserRegIn
+{
+	bytes strRootGuid = 1;	// 管理员识别码 root用户的guid
+	bytes strUserName = 2;	// 用户名称
+	bytes strPassword = 3; 	// 用户密码
+	UserRoleOpt userRole = 4; // 用户角色
+}
+
+// 		输出参数
+message SysUserRegOut
+{
+	OutCommon out = 1;// 常规输出
+}
+
+// 用户注销
+// 		输入参数
+message SysUserUnRegIn
+{
+	bytes strRootGuid  = 1;// 管理员识别码
+	bytes strUserName  = 2;// 用户名称
+}
+
+// 		输出参数
+message SysUserUnRegOut
+{
+	OutCommon out = 1;// 常规输出
+}
+
+///////////////////////////数据包///////////////////////////
+message PkgSys
+{
+	SysOpt opt = 1;// 类型
+	oneof data
+	{
+		SysHeartBeat		heartBeat		= 10;
+		SysUserQueryIn 		userQueryIn 	= 11;
+		SysUserQueryOut 	userQueryOut 	= 12;
+		SysUserLoginIn 		userLoginIn 	= 13;
+		SysUserLoginOut 	userLoginOut 	= 14;
+		SysUserLogoutIn		userLogoutIn 	= 15;
+		SysUserLogoutOut	userLogoutOut	= 16;
+		SysUserModifyIn		userModifyIn 	= 17;
+		SysUserModifyOut	userModifyOut	= 18;
+		SysUserRegIn		userRegIn 		= 19;
+		SysUserRegOut		userRegOut		= 20;
+		SysUserUnRegIn		userUnRegIn 	= 21;
+		SysUserUnRegOut		userUnRegOut	= 22;		
+	}
+}

@@ -1,0 +1,42 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+
+// 常规输出参数（适用于设置消息类型）
+message OutCommon
+{
+	bool right = 1; // 是否成功
+	bytes error = 2;  // 错误信息
+}
+
+// 数据类型
+enum CommonDataType
+{	
+	// RealTime Type
+	// 3 <-> CDT_BOOLEAN  
+	// 11,13 <-> CDT_Double
+	// 4,5,6,7,8,9,10,11,12,15,16,19,20,21,22,23,25 <-> CDT_INT64
+	// 18 <-> CDT_STRING	
+	CDT_NULL 			= 0;		
+	CDT_Boolean 		= 1; // 布尔	
+	CDT_Int64 			= 2; // 整型
+	CDT_Double			= 3; // 浮点数	
+	CDT_String			= 4; // 字符串	
+	CDT_HexString 		= 5; // 二进制字符串	
+	CDT_Bcd 	  		= 6; // BCD
+}
+
+// 数据单元
+message CommonData
+{
+	CommonDataType type = 1;// 数据类型
+	oneof val
+	{
+		bool	valBoolean 	= 10;
+		int64 	valInt64 	= 11;
+		double	valDouble 	= 12;
+		bytes 	valString 	= 13;
+		bytes 	valHexString= 14;
+		bytes 	valBcd 		= 15;		
+	};
+};
+

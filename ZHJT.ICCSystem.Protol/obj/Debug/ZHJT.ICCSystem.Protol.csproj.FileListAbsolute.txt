@@ -1,0 +1,14 @@
+D:\02Projects\smartJK2\SmartJK\SmartJKClient\Build\ZHJT.ICCSystem.Protol.dll
+D:\02Projects\smartJK2\SmartJK\SmartJKClient\Build\ZHJT.ICCSystem.Protol.pdb
+D:\02Projects\smartJK2\SmartJK\SmartJKClient\Moudle\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.csproj.AssemblyReference.cache
+D:\02Projects\smartJK2\SmartJK\SmartJKClient\Moudle\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.csproj.CoreCompileInputs.cache
+D:\02Projects\smartJK2\SmartJK\SmartJKClient\Moudle\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICC.064746B2.Up2Date
+D:\02Projects\smartJK2\SmartJK\SmartJKClient\Moudle\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.dll
+D:\02Projects\smartJK2\SmartJK\SmartJKClient\Moudle\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.pdb
+D:\02Projects\smartJK\Build\ZHJT.ICCSystem.Protol.dll
+D:\02Projects\smartJK\Build\ZHJT.ICCSystem.Protol.pdb
+D:\02Projects\smartJK\Common\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.csproj.AssemblyReference.cache
+D:\02Projects\smartJK\Common\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.csproj.CoreCompileInputs.cache
+D:\02Projects\smartJK\Common\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICC.064746B2.Up2Date
+D:\02Projects\smartJK\Common\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.dll
+D:\02Projects\smartJK\Common\ZHJT.ICCSystem.Protol\obj\Debug\ZHJT.ICCSystem.Protol.pdb

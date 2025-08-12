@@ -1,0 +1,54 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+
+//////////////////////////////////////////////
+// 统计信息
+// 类型
+enum StatOpt
+{
+	StatOptMode			= 0;// 模式统计
+	StatOptPlcVersion	= 1;// PLC版本统计	
+}
+
+// 模式信息
+message StatMode
+{
+	map<sint32, sint32> mapInfo = 1;// 工艺ID -- 数量
+}
+
+
+// PLC设备信息
+message StatPlcVerDev
+{
+	repeated sint32 repItem = 1;// 系列信息 -- 设备
+}
+
+// PLC信息
+message StatPlcVerSeries
+{
+	map<string, StatPlcVerDev> mapInfo = 1;// 系列信息 -- 设备
+}
+
+// PLC版本信息
+//message StatPlcVersion
+//{
+//	map<string, StatPlcVerSeries> mapInfo = 1;// PLC版本-系列信息
+//}
+
+// PLC版本信息
+message StatPlcVersion
+{
+	map<sint32, StatPlcVerSeries> mapInfo = 1;// 系列信息 PLC版本信息
+}
+
+
+// 统计信息
+message PkgStat
+{
+	StatOpt opt = 1;// 类型
+	oneof data
+	{
+		StatMode 		mode = 11;// 模式统计信息 
+		StatPlcVersion	plcVersion = 12;// PLC版本信息
+	}	
+}

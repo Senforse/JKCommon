@@ -1,0 +1,12 @@
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\DJWcfClent\ZHJT.ICCSystem.HPTcpTool\bin\Debug\ZHJT.ICCSystem.HPTcpTool.dll
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\DJWcfClent\ZHJT.ICCSystem.HPTcpTool\bin\Debug\ZHJT.ICCSystem.HPTcpTool.pdb
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\DJWcfClent\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.csproj.AssemblyReference.cache
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\DJWcfClent\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.csproj.CoreCompileInputs.cache
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\DJWcfClent\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.dll
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\DJWcfClent\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.pdb
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\ZHJT.ICCSystem\ZHJT.ICCSystem.HPTcpTool\bin\Debug\ZHJT.ICCSystem.HPTcpTool.dll
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\ZHJT.ICCSystem\ZHJT.ICCSystem.HPTcpTool\bin\Debug\ZHJT.ICCSystem.HPTcpTool.pdb
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\ZHJT.ICCSystem\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.csproj.AssemblyReference.cache
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\ZHJT.ICCSystem\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.csproj.CoreCompileInputs.cache
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\ZHJT.ICCSystem\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.dll
+D:\02Projects\smartJK2\SmartJK\SmartJKServer\ZHJT.ICCSystem\ZHJT.ICCSystem.HPTcpTool\obj\Debug\ZHJT.ICCSystem.HPTcpTool.pdb

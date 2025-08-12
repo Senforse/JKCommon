@@ -1,0 +1,650 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+import "common.proto";
+
+// 调度消息类别
+enum SysConfOpt
+{
+	SysConfOptModeColorQueryIn 		= 0;// 模式颜色查询
+	SysConfOptModeColorQueryOut		= 1;
+	SysConfOptModeColorSaveIn 		= 2;// 模式颜色保存
+	SysConfOptModeColorSaveOut		= 3;
+	
+	
+	// CCD参数配置
+	SysConfOptCCDConfigQueryIn 		=  4;// CCD参数配置查询
+	SysConfOptCCDConfigQueryOut		=  5;
+	SysConfOptCCDConfigSaveIn 		=  6;// CCD参数配置保存
+	SysConfOptCCDConfigSaveOut		=  7;
+	
+	
+	// 设备配置
+	SysConfOptDevConfQueryIn 		=  8;// 设备配置查询
+	SysConfOptDevConfQueryOut		=  9;
+	SysConfOptDevConfSaveIn 		= 10;// 设备配置保存
+	SysConfOptDevConfSaveOut		= 11;
+
+
+	// 设备直径参数配置
+	SysConfOptDevDiameterQueryIn 	= 12;// 直径参数配置查询
+	SysConfOptDevDiameterQueryOut	= 13;									  
+	SysConfOptDevDiameterSaveIn 	= 14;// 直径参数配置保存
+	SysConfOptDevDiameterSaveOut	= 15;
+									  
+	// 设备热场参数配置               
+	SysConfOptDevHotZoneQueryIn 	= 16;// 热场参数配置查询
+	SysConfOptDevHotZoneQueryOut	= 17;									  
+	SysConfOptDevHotZoneSaveIn 		= 18;// 热场参数配置保存
+	SysConfOptDevHotZoneSaveOut		= 19;
+									  
+	// 设备断苞参数配置               
+	SysConfOptDevBrokenBudQueryIn 	= 20;// 断苞参数配置查询
+	SysConfOptDevBrokenBudQueryOut	= 21;								  							  
+	SysConfOptDevBrokenBudSaveIn 	= 22;// 断苞参数配置保存
+	SysConfOptDevBrokenBudSaveOut	= 23;
+									  
+	// 设备坩埚信息配置               
+	SysConfOptDevCrucibleQueryIn 	= 24;// 坩埚配置查询
+	SysConfOptDevCrucibleQueryOut	= 25;								  								  
+	SysConfOptDevCrucibleSaveIn 	= 26;// 坩埚配置保存
+	SysConfOptDevCrucibleSaveOut	= 27;
+	
+	// 设备实时数据点配置               
+	SysConfOptRealTimePointsQueryIn = 28;// 实时数据点配置查询
+	SysConfOptRealTimePointsQueryOut= 29;									  								  
+	SysConfOptRealTimePointsSaveIn 	= 30;// 实时数据点配置保存
+	SysConfOptRealTimePointsSaveOut	= 31;
+	
+	// 报警信息配置               
+	SysConfOptAlarmInfoQueryIn 		= 32;// 报警信息配置查询
+	SysConfOptAlarmInfoQueryOut		= 33;									  								  
+	SysConfOptAlarmInfoSaveIn 		= 34;// 报警信息配置保存
+	SysConfOptAlarmInfoSaveOut		= 35;
+	
+	// 设备分组配置               
+	SysConfOptDevGroupQueryIn 		= 36;// 设备分组配置查询
+	SysConfOptDevGroupQueryOut		= 37;									  								  
+	SysConfOptDevGroupSaveIn 		= 38;// 设备分组配置保存
+	SysConfOptDevGroupSaveOut		= 39;
+	
+	// CCD参数配置               
+	SysConfOptCCDParamQueryIn 		= 40;// CCD参数配置查询
+	SysConfOptCCDParamQueryOut		= 41;
+
+	// 设备类型配置               
+	SysConfOptDevTypeQueryIn 		= 42;// 设备类型配置查询
+	SysConfOptDevTypeQueryOut		= 43;	
+	SysConfOptDevTypeSaveIn 		= 44;// 设备类型配置保存
+	SysConfOptDevTypeSaveOut		= 45;		
+
+	// 设备备注保存
+	SysConfOptDevRemarkSaveIn 		= 46;// 设备备注保存（写点10209）
+	SysConfOptDevRemarkSaveOut		= 47;	
+
+	// 注册注销上送数据点
+	SysConfOptPublishRegIn 			= 48;
+	SysConfOptPublishRegInOut		= 49;	
+}
+
+
+///////////////////////////////    模式颜色配置
+// 模式条目
+message ModeColorItem
+{
+	sint32 id 	= 1;// 工艺编号
+	bytes  name = 2;// 工艺名称
+	bytes  color= 3;// 模式颜色
+}
+
+// 模式颜色查询
+// 		输入
+message SysConfModeColorQueryIn
+{
+	bytes loginName = 1; //登录用户
+}
+
+// 		输出
+message SysConfModeColorQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated ModeColorItem repItem = 2; // 系列模式颜色
+}
+
+
+// 模式颜色保存
+// 		输入
+message SysConfModeColorSaveIn
+{
+	sint32 series = 1;// 系列
+	bytes loginName = 2; //登录用户
+	repeated ModeColorItem repItem = 3;// 条目
+}
+
+// 		输出
+message SysConfModeColorSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}
+
+///////////////////////////////    CCD参数配置
+
+// CCD参数
+message CCDParam
+{
+	sint32 varId  		= 1;// 变量编号
+	string displayName  = 2;// 显示名称
+}
+
+// CCD参数查询
+// 		输入
+message SysConfCCDParamQueryIn
+{
+	sint32 languageType	= 1;// 语言ID 中文1 英文2 其他3
+}
+
+// 		输出
+message SysConfCCDParamQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated CCDParam item = 2; // CCD配置
+}
+
+
+// 模式条目
+message CCDConfig
+{
+	sint32 param1  	= 1;// 参数1
+	sint32 param2 	= 2;
+	sint32 param3 	= 3;
+	sint32 param4  	= 4;
+	sint32 param5 	= 5;
+	sint32 param6 	= 6;
+	sint32 param7  	= 7;
+	sint32 param8 	= 8;
+	repeated sint32 repItem = 9;// CCD总览筛选配置
+}
+
+// CCD参数配置查询
+// 		输入
+message SysConfCCDConfigQueryIn
+{
+	bytes loginName = 2; //登录用户
+}
+
+// 		输出
+message SysConfCCDConfigQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	CCDConfig item = 2; // CCD配置
+}
+
+// CCD参数配置保存
+// 		输入
+message SysConfCCDConfigSaveIn
+{
+	bytes loginName = 1; //登录用户
+	CCDConfig item = 2; // CCD配置
+}
+
+// 		输出
+message SysConfCCDConfigSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}
+
+
+///////////////////////////////  直径参数
+// 直径参数条目
+message DiameterItem
+{
+	sint32 series   	= 1;// 系列
+	sint32 id 			= 2;// 配置编号
+	bytes  name 		= 3;// 名称
+	sint32 diameterSettingVal = 4; // 直径设定值
+	float  conversion = 5; // 折合系数	
+	sint32 brokenBudTan = 6; // 断苞反切系数
+	sint32 shutdownFurnaceTan = 7; // 停炉反切系数
+	sint32 inspectLen = 8; // 送验长度
+}
+
+// 直径参数配置查询
+// 		输入
+message SysConfDevDiameterQueryIn
+{
+	sint32 series = 1;// 系列
+}
+
+// 		输出
+message SysConfDevDiameterQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated DiameterItem repItem = 2; // 直径参数条目
+}
+		
+// 直径参数配置保存
+// 		输入
+message SysConfDevDiameterSaveIn
+{
+	sint32 series = 1;// 系列
+	repeated DiameterItem item = 2;// 条目
+}
+
+// 		输出
+message SysConfDevDiameterSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}
+		
+									 
+
+///////////////////////////////    设备配置
+// 设备条目
+message DevConfItem
+{
+	sint32 series   	=  1;// 系列
+	sint32 id 			=  2;// 配置编号
+	bytes  devname 		=  4;// 设备名称
+	sint32 devType		=  5;// 设备类型
+	string ip			=  6;// ip地址
+	string station		=  7;// 工位	
+	string uiversion	=  8;// 界面版本
+	string parameter1	=  9;// 参数
+	string sopgroup		= 10;// 工艺参数组
+	sint32 diameterId	= 11;// 直接参数
+	sint32 hotZone		= 12;// 热场参数
+	sint32 crucibleLifetime = 13;// 坩埚寿命
+	sint32 brokenBud	= 14;// 断苞参数
+	string crucibleInfo	= 15;// 坩埚信息	
+}
+
+// 设备配置查询
+// 		输入
+message SysConfDevConfQueryIn
+{
+	sint32 series = 1;// 系列
+}
+
+// 		输出
+message SysConfDevConfQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated DevConfItem repItem = 2; // 设备配置条目
+}
+
+// 设备配置保存
+// 		输入
+message SysConfDevConfSaveIn
+{
+	sint32 series = 1;// 系列
+	repeated DevConfItem repItem = 2; // 设备配置条目
+}
+
+// 		输出
+message SysConfDevConfSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}
+
+// 设备热场参数配置
+// 热场参数条目
+message HotZoneItem
+{
+	sint32 id 			= 1;// 配置编号
+	string name 		= 2;// 配置编号
+	sint32 hotZoneSize	= 3;// 热场尺寸
+	float  stopTime 	= 4; // 停炉时长
+	sint32 stopLeftMaterial = 5; // 停炉剩料
+}
+
+// 热场参数配置查询
+// 		输入
+message SysConfDevHotZoneQueryIn
+{
+	sint32 series = 1;// 系列
+}
+
+// 		输出
+message SysConfDevHotZoneQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated HotZoneItem repItem = 2;
+}
+
+// 热场参数配置保存
+// 		输入
+message SysConfDevHotZoneSaveIn
+{
+	sint32 series = 1;// 系列
+	repeated HotZoneItem repItem = 2;
+}
+
+// 		输出
+message SysConfDevHotZoneSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}							  
+
+
+// 设备断苞参数配置
+// 断苞参数条目
+message BrokenBudItem
+{
+	sint32 series   	= 1;// 系列
+	sint32 id 			= 2;// 配置编号
+	bytes name 			= 3;// 名称	
+	sint32 lowerBrokenBudsLeft = 4;// 断苞剩料下限
+	sint32 upperBrokenBudsLeft = 5;// 断苞剩料上限	
+	sint32 lowerQDWWRunTime = 6;// 取段稳温运行时间下限	
+	sint32 suppleBrokenBudsLeft = 7;// 断苞剩料补量	
+	sint32 lowerQDJJLen = 8;// 取段结晶长度下限		
+	sint32 countBrokenBudsTimesDecisions = 9;// 断苞次数决策数量	
+}
+
+// 断苞参数配置查询
+// 		输入
+message SysConfDevBrokenBudQueryIn
+{
+	sint32 series = 1;// 系列
+}
+
+// 		输出
+message SysConfDevBrokenBudQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated BrokenBudItem repItem = 2;
+}
+			
+// 断苞参数配置保存
+// 		输入
+message SysConfDevBrokenBudSaveIn
+{
+	sint32 series = 1;// 系列
+	repeated BrokenBudItem repItem = 2;
+}
+
+// 		输出
+message SysConfDevBrokenBudSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}			
+
+
+// 设备实时数据点配置 
+// 实时数据点参数条目
+message RealTimePointItem
+{
+	bytes  name 		= 2;// 名称
+	sint32 id 			= 3;// 设备点id
+	sint32 desc			= 4;// 点描述
+}
+
+// 实时数据点配置查询
+// 		输入
+message SysConfRealTimePointsQueryIn
+{
+	sint32 deviceType   = 1;// 设备类型
+}
+
+// 		输出
+message SysConfRealTimePointsQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated RealTimePointItem repItem = 2;
+}
+									  
+	
+// 实时数据点配置保存
+// 		输入
+message SysConfRealTimePointsSaveIn
+{
+	sint32 deviceType   = 1;// 设备类型
+	repeated RealTimePointItem repItem = 2;
+}
+
+// 		输出
+message SysConfRealTimePointsSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}		
+
+// 报警信息配置 
+// 报警信息条目
+message AlarmInfoItem
+{
+	sint32 deviceType 	= 1;// 设备类型
+	sint32 alarmTypeId  = 2;// 报警类型id 
+	sint32 alarmId 		= 3;// 报警ID    AlarmVarId
+	string alarmMessage = 4;// 报警信息  DisplayName	
+	string alarmColor   = 5;// 报警的颜色
+	sint32 alarmLevel 	= 6;// 报警等级		
+	string alarmMode    = 7;// 报警的工步
+	
+	bool   bLJShow 		= 8;// 拉晶报警显示
+	bool   bLJPopUp 	= 9;// 拉晶报警弹窗
+	
+	bool   bFTShow 		=10;// 复投报警显示
+	bool   bFTPopUp 	=11;// 复投报警弹窗
+	
+	bool   bYCShow 		=12;// 异常报警显示
+	bool   bYCPopUp 	=13;// 异常报警弹窗	
+	
+	bool   bJCShow 		=14;// 集成报警显示
+	bool   bJCPopUp 	=15;// 集成报警弹窗		
+	
+	bool   bBeep		=16;// 是否响铃
+	bool   bRun			=17;// 启动
+	bool   bManual		=18;// 手动消除	
+	bool   bCcdShow		=19;// CCD展示	
+	sint32 IsTwinkle    =20;// 是否闪烁
+	sint32 alarmInterval=21;// 重新报警间隔时间-秒
+	
+	string condition    =22;// 条件	
+}
+
+
+// 报警信息配置查询
+// 		输入
+message SysConfAlarmInfoQueryIn
+{
+}
+
+// 		输出
+message SysConfAlarmInfoQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated AlarmInfoItem repItem = 2;
+}
+
+	
+// 报警信息配置保存
+// 		输入
+message SysConfAlarmInfoSaveIn
+{
+	repeated AlarmInfoItem repItem = 1;
+}
+
+// 		输出
+message SysConfAlarmInfoSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}            
+
+
+// 设备分组配置 
+// 设备分组条目
+message DevGroupItem
+{
+	sint32 id 		= 1;// 分组ID
+	sint32 name 	= 2;// 分组名称	
+	string showName = 3;// 显示名称
+	string desc    	= 4;// 描述
+	sint32 devCount = 5;// 设备数量
+	sint32 shopId	= 6;// 车间编号
+	bool   bEnable 	= 7;// 是否启用
+}
+
+// 设备分组配置查询
+// 		输入
+message SysConfDevGroupQueryIn
+{
+}
+
+// 		输出
+message SysConfDevGroupQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated DevGroupItem repItem = 2;
+}
+
+	
+// 设备分组配置保存
+// 		输入
+message SysConfDevGroupSaveIn
+{
+	repeated DevGroupItem repItem = 1;
+}
+
+// 		输出
+message SysConfDevGroupSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}      
+
+
+// 设备类型配置
+// 设备类型条目
+message DevTypeItem
+{
+	sint32 id 				= 1;// 类型ID
+	sint32 hardwareType 	= 2;// 硬件类型	
+	sint32 protocolTypeId 	= 3;// 协议类型
+	sint32 seriesNumber    	= 4;// 序列号
+	string recipeTypes 		= 5;// 配方类型
+	string description		= 6;// 描述
+}
+
+// 设备类型配置查询
+// 		输入
+message SysConfDevTypeQueryIn
+{
+}
+
+// 		输出
+message SysConfDevTypeQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated DevTypeItem repItem = 2;
+}
+
+	
+// 设备类型配置保存
+// 		输入
+message SysConfDevTypeSaveIn
+{
+	repeated DevTypeItem repItem = 1;
+}
+
+// 		输出
+message SysConfDevTypeSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}      
+
+
+// 设备备注保存
+// 		输入
+message SysConfDevRemarkSaveIn
+{
+	sint32 deviceId = 1;// 设备编号
+	string remark 	= 2;// 设备备注
+}
+
+// 		输出
+message SysConfDevRemarkSaveOut
+{
+	OutCommon ret = 1;// 返回值
+}
+
+///////////////////////////数据包///////////////////////////
+// 数据包
+message PkgSysConf
+{
+	SysConfOpt opt  					= 1;// 接口类型
+	
+	oneof data
+	{
+		SysConfModeColorQueryIn 		modeColorQueryIn	= 10;// 模式颜色查询
+		SysConfModeColorQueryOut		modeColorQueryOut	= 11;
+		SysConfModeColorSaveIn 			modeColorSaveIn	= 16;// 模式颜色保存
+		SysConfModeColorSaveOut			modeColorSaveOut	= 17;
+		
+		
+		// CCD参数配置
+		SysConfCCDConfigQueryIn 		ccdConfigQueryIn	= 18;// CCD参数配置查询
+		SysConfCCDConfigQueryOut		ccdConfigQueryOut	= 19;
+		SysConfCCDConfigSaveIn 			ccdConfigSaveIn		= 20;// CCD参数配置保存
+		SysConfCCDConfigSaveOut			ccdConfigSaveOut	= 21;
+		
+		
+		// 设备配置
+		SysConfDevConfQueryIn 			devConfQueryIn		= 22;// 设备配置查询
+		SysConfDevConfQueryOut			devConfQueryOut		= 23;
+		SysConfDevConfSaveIn 			devConfSaveIn		= 28;// 设备配置保存
+		SysConfDevConfSaveOut			devConfSaveOut		= 29;
+
+
+		// 设备直径参数配置
+		SysConfDevDiameterQueryIn 		devDiameterQueryIn	= 30;// 直径参数配置查询
+		SysConfDevDiameterQueryOut		devDiameterQueryOut	= 31;								  							  
+		SysConfDevDiameterSaveIn 		devDiameterSaveIn	= 36;// 直径参数配置保存
+		SysConfDevDiameterSaveOut		devDiameterSaveOut	= 37;
+					
+					
+		// 设备热场参数配置               
+		SysConfDevHotZoneQueryIn 		devHotZoneQueryIn	= 38;// 热场参数配置查询
+		SysConfDevHotZoneQueryOut		devHotZoneQueryOut	= 39;									  								  
+		SysConfDevHotZoneSaveIn 		DevHotZoneSaveIn	= 44;// 热场参数配置保存
+		SysConfDevHotZoneSaveOut		DevHotZoneSaveOut	= 45;
+										  
+		// 设备断苞参数配置               
+		SysConfDevBrokenBudQueryIn 		devBrokenBudQueryIn	= 46;// 断苞参数配置查询
+		SysConfDevBrokenBudQueryOut		devBrokenBudQueryOut= 47;									  									  
+		SysConfDevBrokenBudSaveIn 		devBrokenBudSaveIn = 52;// 断苞参数配置保存
+		SysConfDevBrokenBudSaveOut		devBrokenBudSaveOut= 53;
+				
+				
+		// 设备实时数据点配置               
+		SysConfRealTimePointsQueryIn 	realTimePointsQueryIn 	= 62;// 实时数据点配置查询
+		SysConfRealTimePointsQueryOut	realTimePointsQueryOut	= 63; 						  
+		SysConfRealTimePointsSaveIn 	realTimePointsSaveIn 	= 68;// 实时数据点配置保存
+		SysConfRealTimePointsSaveOut	realTimePointsSaveOut	= 69;	
+		
+		
+		// 报警信息配置               
+		SysConfAlarmInfoQueryIn 		alarmInfoQueryIn 	= 70;// 报警信息配置查询
+		SysConfAlarmInfoQueryOut		alarmInfoQueryOut	= 71;
+		SysConfAlarmInfoSaveIn 			alarmInfoSaveIn 	= 76;// 报警信息配置保存
+		SysConfAlarmInfoSaveOut			alarmInfoSaveOut	= 77;
+		
+	
+		// 设备分组配置
+		SysConfDevGroupQueryIn 			devGroupQueryIn	= 78;// 设备分组配置查询
+		SysConfDevGroupQueryOut			devGroupQueryOut= 79;									  								  
+		SysConfDevGroupSaveIn 			devGroupSaveIn	= 80;// 设备分组配置保存
+		SysConfDevGroupSaveOut			devGroupSaveOut	= 81;	
+		
+		// 新增++
+		// CCD参数配置               
+		SysConfCCDParamQueryIn 			ccdParamQueryIn  = 82;// CCD参数配置查询
+		SysConfCCDParamQueryOut			ccdParamQueryOut = 83;
+				
+		// 设备类型配置               
+		SysConfDevTypeQueryIn 			devTypeQueryIn	= 84;// 设备类型配置查询
+		SysConfDevTypeQueryOut			devTypeQueryOut	= 85;	
+		SysConfDevTypeSaveIn 			devTypeSaveIn	= 86;// 设备类型配置保存
+		SysConfDevTypeSaveOut			devTypeSaveOut	= 87;
+		
+		SysConfDevRemarkSaveIn 			devRemarkSaveIn = 88;// 设备备注保存
+		SysConfDevRemarkSaveOut			devRemarkSaveOut= 89;
+	}	
+}

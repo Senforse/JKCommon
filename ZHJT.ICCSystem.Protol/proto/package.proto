@@ -1,0 +1,92 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+
+import "common.proto"; // 常规
+import "sys.proto"; // 系统
+import "sys_config.proto"; // 系统配置
+import "operate.proto"; // 回调
+import "publish.proto"; // 上传协议
+import "run_config.proto"; // 运行配置
+import "record.proto"; // 记录查询
+import "stat.proto"; // 统计信息
+
+// 调度消息类别
+enum PkgOpt
+{
+	PkgOptSys 		= 0;// 系统
+	PkgOptSysConf	= 1;// 系统配置
+	PkgOptOperate	= 2;// 回调
+	PkgOptPublish	= 3;// 上传	
+	PkgOptRunConfig	= 4;// 集控信息
+	PkgOptRecord	= 5;// 记录查询
+}
+
+///////////////////////////数据包///////////////////////////
+message Package
+{
+	PkgOpt opt  		= 1;// 接口类型
+	string guid 		= 2;// 包GUID
+	string userGuid 	= 3;// 用户识别码(未登录之前为空)
+	sint32 priority 	= 4;// 执行优先级
+	
+	oneof data
+	{
+		PkgSys 			sys 		= 11;// 系统
+		PkgSysConf		sysConf		= 12;// 系统配置		
+		PkgOperate 		operate		= 13;// 回调
+		PkgPublish		publish 	= 14;// 上传
+		PkgRunConf		runConf		= 15;// 运行配置
+		PkgRecord		record		= 16;// 记录查询
+	}	
+}
+
+/////////////////////////设备数据包///////////////////////////
+// 设备数据包类型
+enum PkgDevOpt
+{
+	PkgDevOptRealTime  = 0;// 实时数据上传接口
+	PkgDevOptCCDImage  = 1;// CCD数据上传接口
+	PkgDevOptAlarm 	   = 2;// 报警上传接口
+}
+
+
+// 设备数据包
+message PkgDev
+{
+	PkgDevOpt opt  = 1;// 接口类型
+	uint32 deviceId = 2;// 设备ID
+	
+	oneof data
+	{
+		PublishRealTime 			realTime 		= 11;// 实时数据                            
+		PublishCCDImage 			ccdImage 		= 12;// CCD图像数据
+		AlarmInfo 					alarm 			= 13;// 报警  	
+	}	
+}
+
+/////////////////////////注册数据包///////////////////////////
+// 注册数据包类型
+enum PkgRegOpt
+{
+	PkgRegOptRealTime  	= 0;// 实时数据上传接口
+	PkgRegOptCCDImage  	= 1;// CCD数据上传接口
+	PkgRegOptAlarm		= 2;// 报警上传接口
+	PkgRegOptGI			= 3;// 总召信息
+	PkgRegOptStat		= 4;// 统计信息
+}
+
+
+// 注册数据包
+message PkgReg
+{
+	PkgRegOpt opt  = 1;// 接口类型
+	
+	oneof data
+	{
+		PublishRealTime 			realTime 		= 11;// 实时数据  
+		PublishCCDImage 			ccdImage 		= 12;// CCD图像数	
+		PublishAlarm				alarm 			= 13;// 报警  
+		PublishGI					gi	 			= 14;// 总召信息 
+		PkgStat						stat 			= 15;// 统计信息		
+	}	
+}

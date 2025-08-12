@@ -1,0 +1,101 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+
+import "common.proto";
+
+// 上传消息类型
+enum PublishOpt
+{
+	PublishOptRealTime  = 0;// 实时数据上传接口
+	PublishOptCCDImage  = 1;// CCD数据上传接口
+	PublishOptAlarm 	= 2;// 报警上传接口
+	PublishOptGI		= 3;// 总召信息
+}
+
+// 	上传实时数据
+message PublishRealTime
+{
+	uint32 deviceId  = 1;// 设备ID
+	map<uint32, CommonData> mapItem = 2;// 设备ID --  实时点数据 
+}
+	
+// 	上传CCD参数
+message PublishCCDImage
+{	
+	uint32 deviceId  = 1;// 设备ID
+	uint32 channelId  = 2;// 通道
+	uint32 width  = 3;// 宽
+	uint32 height = 4;// 高
+	uint32 depth  = 5;// 深度
+	string measuredData = 6;// 测量信息
+	bytes  dataBytes = 7;// 数据
+}
+	
+// 报警信息上传接口
+// 报警信息提示
+message AlarmInfoTip
+{
+	string key 	= 1;// 提示信息
+	string value= 2;// 数值
+}
+
+// 报警操作提示
+message AlarmInfoOperate
+{
+	string key 	= 1;// 提示信息
+	string valueType = 3;// 值类型  (string、double)用户输入 、bool 
+	repeated string repItem = 2;// 值选项
+}
+
+// 报警信息
+message AlarmInfo
+{
+	string guid 		= 1;// 唯一ID
+	uint32 deviceId 	= 2;// 设备ID
+	uint32 alarmId 		= 3;// 报警ID
+	bool   alarmValue   = 4;// 报警值
+	uint64 time 		= 5;// 报警时间
+	
+	repeated AlarmInfoTip repItemInfo = 6;// 提示信息
+	repeated AlarmInfoOperate repOperateInfo = 7;// 操作信息	
+}
+
+// 	上传参数
+message PublishAlarm
+{
+	repeated AlarmInfo repItem = 1;// 数据
+}
+
+////////////////////////////////////////////
+// 总召信息
+// 类型
+enum GIOpt
+{
+	GIOptExec		= 0;// 触发总召
+	GIOptStart 		= 1;// 数据总召开始
+	GIOptComplete	= 2;// 数据总召完成
+}
+
+// 	总召信息
+message PublishGI
+{	
+	GIOpt  opt = 1;// 类型
+	uint32 groupId  = 2;// 系列ID
+}
+
+///////////////////////////数据包///////////////////////////
+// 推送数据包
+message PkgPublish
+{
+	PublishOpt opt  	= 1;// 接口类型
+
+	oneof data
+	{
+		PublishRealTime 			realTime 		= 11;// 实时数据                            
+		PublishCCDImage 			ccdImage 		= 12;// CCD图像数据
+		PublishAlarm 				alarm 			= 13;// 报警  	
+		PublishGI					gi				= 14;// 总召信息
+	}	
+}
+
+

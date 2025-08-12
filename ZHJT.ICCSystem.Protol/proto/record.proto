@@ -1,0 +1,326 @@
+syntax = "proto3";
+option optimize_for = LITE_RUNTIME;
+import "common.proto"; // 返回协议
+
+// 记录类别
+enum RecordOpt
+{
+	// 记录批次               
+	RecordOptDevLotQueryIn 	= 0;// 记录批次查询
+	RecordOptDevLotQueryOut	= 1;
+
+	// 生长记录按批次               
+	RecordOptGrowLotQueryIn 	= 2;// 生长记录按批次查询
+	RecordOptGrowLotQueryOut	= 3;	
+
+	// 生长记录按时间               
+	RecordOptGrowTimeQueryIn 	= 4;// 生长记录按时间查询
+	RecordOptGrowTimeQueryOut	= 5;
+
+	// 历史数据按批次               
+	RecordOptHisLotQueryIn 		= 6;// 历史数据按批次查询
+	RecordOptHisLotQueryOut		= 7;		
+	
+	// 拉晶数据按批次               
+	RecordOptCrystalQueryIn 	= 8;// 拉晶数据按批次查询
+	RecordOptCrystalQueryOut	= 9;
+}
+   
+// 设备批次
+// 设备批次查询
+// 		输入
+message RecordDevLotQueryIn
+{
+	sint32 deviceId	= 1;// 设备ID
+}
+
+// 		输出
+message RecordDevLotQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated string repItem = 2;
+}		
+
+
+
+// 生长记录按批次
+message RecordGrowLotItem
+{
+	sint64 sysTime = 1;// 系统时间
+	sint64 optTime = 2;// 操作时间
+	string content = 3;// 内容
+	string value  = 4;// 数值
+}
+
+// 生长记录按批次查询
+// 		输入
+message RecordGrowLotQueryIn
+{
+	sint32 deviceId	= 1;// 设备ID
+	string Lot = 2;// 批次
+}
+
+// 		输出
+message RecordGrowLotQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated RecordGrowLotItem repItem = 2;
+}	
+
+
+
+// 生长记录按时间
+message RecordGrowTimeItem
+{
+	sint32 deviceId	= 1;// 设备ID
+	string Lot = 2;// 批次名称
+	sint64 optTime = 3;// 操作时间
+	string content = 4;// 内容
+}
+
+// 生长记录按时间查询
+// 		输入
+message RecordGrowTimeQueryIn
+{
+	sint32 seriseId	= 1;// 系列ID
+	sint32 deviceId	= 2;// 设备ID
+	sint64 startTime = 3;// 开始时间
+	sint64 endTime = 4;// 结束时间
+}
+
+// 		输出
+message RecordGrowTimeQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated RecordGrowTimeItem repItem = 2;
+}	
+
+
+
+// 历史数据按批次
+message RecordHisLotItem
+{
+	sint64 recordId = 1;// 记录序号
+	string deviceName = 2;// 设备名称
+	sint64 time = 3;// 时间
+	string lotNo = 4;// 批次编号
+	string oprator = 5;// 操作员
+	sint32 mode = 6;// 工艺模式
+	string recipe = 7;// 配方名称
+	string parameterDatas = 8;// 参数数值
+}
+
+// 历史数据按批次查询
+// 		输入
+message RecordHisLotQueryIn
+{
+	sint32 deviceId	= 1;// 设备ID
+	string lot = 2;// 批次
+}
+
+// 		输出
+message RecordHisLotQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated RecordHisLotItem repItem = 2;
+}	
+
+
+// 拉晶数据查询 
+message RecordCrystalItem
+{
+	// 基本信息
+	sint32 DeviceId = 1;// 设备Id
+	string LotNo = 2;// 批次编号
+	sint32 CrystalsIndex = 3;// 拉晶次数
+	bool   IntoRecast = 4;// 是否进入复投
+	bool   IsSingle = 5;// 是否单颗
+
+	// 熔接信息
+	sint64 WeldStartTime = 100;// 熔接开始时间
+	string RecipeName = 101;// 配方名称  
+	float WeldStartTemp = 102;// 熔接开始液面温度
+	float WeldCrystalSet = 103;// 熔接结束功率设定
+	float WeldMaxTemp = 104;// 熔接最大液面温度
+	sint64 WeldEndTime = 105;// 熔接结束时间
+	bool   WeldBroken = 106;// 是否熔断
+	sint64 WeldVacuumTime = 107;// 抽真空时间
+	sint64 WeldFeedTime = 108;// 第一次复投时间
+	float WeldFeedWeight = 109;// 第一次复投时候的剩料重量
+	sint64 WeldPutTime = 110;// 最后一次料筒提出时间
+	float WeldPutWeight = 111;// 最后一次料筒提出时的剩料重量
+	sint32 WeldPutCount = 112;// 复投总次数
+	float WeldMaterialWeight = 113;// 熔接开始的剩料量
+	sint64 WeldBottomHeaterPowerToZero = 114;// 复投后第一次底部主加热器功率为0时间
+	sint64 WeldDraftTubeSiteToZero = 115;// 复投后第一次导流筒位置为0时间
+	sint64 WeldDraftTubeSiteToHundred = 116;// 复投后第一次导流筒位置为150时间
+	string PlcVersion = 117;// PLC版本  
+	string ProgramVersion = 118;// 界面版本  
+	string WeldFixedPotTemp = 119;// 定埚温度  
+	sint64 LastDiameterEndTime = 120;// 上一根等径结束时间
+	sint32 DiameterConfigId = 121;// 直径配置编号
+	sint32 HotSpotConfigId = 122;// 热场配置编号
+	string RecipeNotes = 123;// SOP文件注释  
+	string RecipeAythor = 124;// SOP编写者
+	sint64 WeldLastVacuumTime = 125;// 最终抽真空时间
+	float WeldVacuumMainLowPressure = 126;// 极限真空值
+	float WeldLeakageRate = 127;// 捡漏漏率
+	sint64 WeldMeltStartTime = 128;// 熔料开始时间
+	float WeldLowerLimitOfCrucible = 129;// 坩埚下限位
+	float WeldChemicalsMaxMainPower = 130;// 化料最高主功率
+	float WeldChemicalsMaxBottomPower = 131;// 化料最高底部功率
+	sint64 WeldVolatilizeStartTime = 132;// 化料挥发开始时间
+	sint64 WeldVolatilizeEndTime = 133;// 化料挥发结束时间
+	sint64 WeldtTime = 134;// 熔接时间 
+
+	// 引晶信息
+	sint64 NeckStartTime = 200;// 引晶开始时间
+	float NeckCycle10msTaskRMeltAvg = 201;// 引晶开始平均液温
+	float NeckMHTRPowerMntrv = 202;// 引晶开始主加热功率测量值(KW)
+	float NeckCrucPosition = 203;// 引晶开始坩埚位置(mm)
+	float NeckMaterialWeight = 204;// 引晶开始剩料重量(Kg)
+	float NeckStartTemp = 205;// 引晶开始液面温度(DegC)
+	float NeckLiquidPixel = 206;// 引晶开始液面像素值(unit)
+	float NeckLiquidDistance = 207;// 引晶开始液口距侧量值
+	string NeckBrightnessPoint = 208;// 引晶开始亮度坐标
+	float NeckLength = 209;// 引晶结束晶体长度
+	float NeckBrightnessAvg = 210;// 引晶结束灰度平均值
+	float NeckLiquidPixelAvg = 211;// 引晶结束平均液位像素值
+	float NeckEndTemp = 212;// 引晶结束最终液面温度
+	float NeckAvgSpeed = 213;// 引晶平均拉速mm/hr
+	float NeckLastSpeed = 214;// 引晶最终拉速mm/hr
+	float NeckEndTime = 215;// 引晶结束时间
+	bool  NeckManual = 216;// 是否手动引晶
+	bool  NeckBroken = 217;// 是否引断
+	sint32 NeckFixedCrucibleSuccessCount = 218;// 自动定埚成功次数
+	sint32 NeckFixedCrucibleFailCount = 219;// 自动定埚失败次数
+	string NeckFixedCrucibleFailReason = 220;// 自动定埚失败原因
+	sint32 NeckCalibration4SuccessCount = 221;// 液位4标定成功次数
+	sint32 NeckCalibration4FailCount = 222;// 液位4标定失败次数
+	string NeckCalibration4FailReason = 223;// 液位4标定失败原因
+	sint32 NeckCheck1SuccessCount = 224;// 液位1校正成功次数
+	sint32 NeckCheck1FailCount = 225;// 液位1校正失败次数
+	string NeckCheck1FailReason = 226;// 液位1校正失败原因
+	float NeckStartCalibration4 = 227;// 引晶开始时绝对液位4
+	float NeckDrafttube = 228;// 导流筒倾斜
+	float AvgSpeed = 229;// 平均拉速mm/hr (需计算）
+	sint64 NeckTime = 230;// 引晶时间
+
+	// 放肩信息
+	sint64 CrownStartTime = 300;// 放肩开始时间
+	sint64 CrownStartCrucPosition = 301;// 放肩开始坩埚位置(mm)
+	string CrownLiquidPositionPoint = 302;// 放肩开始液面位置XY坐标
+	float CrownLiquidDistance = 303;// 放肩开始液口距测量值
+	float CrownSmallCorner = 304;// 放肩结束的小角
+	float CrownEndPower = 305;// 放肩结束主加热器功率
+	float CrownMaterialWeight = 306;// 放肩结束剩料重量(Kg)
+	float CrownEndDiameter = 307;// 放肩结束的晶体直径
+	float CrownLength = 308;// 放肩结束的晶体长度
+	float CrownDiameterOfSixty = 309;// 放肩长度60时的直径
+	float CrownLengthOfSixty = 310;// 放肩直径60时的长度
+	float CrownLiquidPixel = 311;// 放肩结束液面像素值(unit)
+	float CrownCrystalLengthP = 312;// 放肩结束补偿功率参数
+	float CrownCycle10msTaskRMeltAvg = 313;// 放肩结束瞬时平均液温
+	string CrownRecipeName = 314;// 放肩结束配方名称
+	bool  CrownBroken = 315;// 是否放断
+	sint64 CrownEndTime = 316;// 放肩结束时间
+	float CrownCycle10msTemp = 317;// 放肩结束瞬时液面温度校正系数
+	float CrownCycle10msLowCurrent = 318;// 放肩160mm下磁场电流测量(A) 
+	float CrownEndCrucPosition = 319;// 放肩结束埚位 
+	string CrownCalcMode = 320;// 计算模式（未找到字段）
+	string TargetedTemp = 321;// 目标温度（未找到字段）
+	float ExternTime = 322;// 扩展时间（未找到字段）
+
+	// 转肩信息
+	sint64 ShoulderStartTime = 400;// 转肩开始时间
+	sint64 ShoulderStartDiameter = 401;// 转肩开始的晶体直径
+	sint64 ShoulderMaxSpeed = 402;// 转肩最大拉速
+	sint64 ShoulderEndTime = 403;// 转肩结束时间
+	sint64 ShoulderBroken = 404;// 转肩是否转断
+	float ShoulderLiquidTempFrontCheck = 405;// 校正前液面温度
+	float ShoulderLiquidTempBehindCheck = 406;// 校正后液面温度
+	float ShoulderStart10msTemp = 407;// 转肩结束瞬时液面温度校正系数
+	float ShoulderEndpower = 408;// 转肩结束功率
+	sint64 ShoulderTime = 410;// 转肩时间（计算）
+	sint64 DiameterStartTime = 411;// 等径开始时间
+	string DiameterLiquidPixel = 412;// 等径开始液面像素值(unit)
+	float DiameterStartDiameter = 413;// 等径开始晶体直径
+	float DiameterStartPower = 414;// 等径开始主加热功率测量值(KW)
+	string DiameterStartCrucPosition = 415;// 等径开始坩埚位置(mm)
+	float DiameterMaterialWeight = 416;// 等径开始剩料重量(Kg)
+	float DiameterCrystalsRotatingSpeed = 417;// 等径开始晶体转速
+	string DiameterLiquidPositionPoint = 418;// 等径开始液面位置XY坐标
+	float DiameterTemperatureDifference = 419;// 等径开始功率总降幅（引晶开始功率-等径开始功率）
+	float DiameterAvgSpeed = 420;// 等径过程平均拉速
+	float DiameterSpeedOfHundredmm = 421;// 等径长度100时的平均拉速
+	float DiameterLength = 422;// 等径结束时的晶体长度
+	float DiameterProMode = 423;// 等径结束的工艺
+	bool  DiameterBodyBreak = 424;// 等径是否断苞拉料
+	sint64 DiameterEndTime = 425;// 等径结束时间
+	bool  IntoStop = 426;// 是否停炉
+	float DiameterLiquidPixelOfHundredFive = 427;// 等径1500mm的液位像素值
+	float DiameterPowerOfHundredFive = 428;// 等径1500mm的功率
+	float DiameterEndMaterialWeight = 429;// 等径结束剩料重量(Kg)
+	float DiameterBodyBreakLength = 430;// 等径断苞开始长度
+	sint64 StopTime = 431;// 停炉时间
+	float StopRunTime = 432;// 停炉时运行时间
+	float DiameterSet = 433;// 直径设定值
+	float DiameterSetOfSop = 434;// SOP直径设定值
+	bool  DiameterFinish = 435;// 等径是否结束
+	float Diameter600ThrottleValve = 436;// 等径600节流阀值
+	float Diameter300rUpperCurren = 437;// 等径300上磁场电压测量(V)
+	float Diameter5rpower = 438;// 等径5mm功率(V)
+	float DiameterStartMainPressure = 439;// 等径开始主室炉压
+	float DiameterStartThrottleOpen = 440;// 等径开始节流阀开度
+	float DiameterEndThrottleOpen = 441;// 等径结束节流阀开度
+	float DiameterEndMainPressure = 442;// 等径结束主室炉压
+	float DiameterTime = 443;// 等径时间（需要计算）
+	bool  DiameterBroken = 444;// 是否断苞			
+}
+
+// 		输入
+message RecordCrystalQueryIn
+{
+	sint32 deviceId	= 1;// 设备ID
+	string lot = 2;// 批次
+	sint64 startTime = 3;// 开始时间
+	sint64 endTime = 4;// 结束时间
+}
+
+// 		输出
+message RecordCrystalQueryOut
+{
+	OutCommon ret = 1;// 返回值
+	repeated RecordCrystalItem repItem = 2;
+}	
+
+
+///////////////////////////数据包///////////////////////////
+// 输入参数
+message PkgRecord
+{
+	RecordOpt opt  	= 1;// 接口类型
+	
+	oneof data
+	{
+		// 设备批次               
+		RecordDevLotQueryIn 		devLotQueryIn  = 10;// 设备批次查询
+		RecordDevLotQueryOut		devLotQueryOut = 11;
+			
+		// 生长记录按批次               
+		RecordGrowLotQueryIn 		growLotQueryIn = 12;// 生长记录按批次查询
+		RecordGrowLotQueryOut		growLotQueryOut= 13;	
+
+		// 生长记录按时间               
+		RecordGrowTimeQueryIn 		growTimeQueryIn = 14;// 生长记录按时间查询
+		RecordGrowTimeQueryOut		growTimeQueryOut= 15;
+
+		// 历史数据按批次               
+		RecordHisLotQueryIn 		hisLotQueryIn	= 16;// 历史数据按批次查询
+		RecordHisLotQueryOut		hisLotQueryOut	= 17;
+
+		// 拉晶数据按批次时间               
+		RecordCrystalQueryIn 		crystalQueryIn	= 18;// 拉晶数据查询
+		RecordCrystalQueryOut		crystalQueryOut	= 19;	
+	}	
+}
